@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Portal</title>
+<style>
+  :root {
+    --accent:#440E03;
+    --accent-light:#6b2b1b;
+    --bg:#f4f6fa;
+    --muted:#6b7280;
+    --text:#111827;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:"Poppins","Segoe UI",Arial,sans-serif;
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+  }
+  .container{max-width:980px;margin:28px auto;padding:18px;position:relative;z-index:1;}
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    background:var(--accent);
+    color:white;
+    border-radius:10px;
+    padding:14px 20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  }
+  header h1{font-size:20px;margin:0}
+  .nav{display:flex;gap:8px}
+  .btn{
+    border:2px solid white;
+    padding:8px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    background:var(--accent);
+    color:white;
+    transition:0.3s;
+    font-weight:500;
+  }
+  .btn:hover{
+    background:var(--accent-light);
+    border-color:white;
+    transform:translateY(-1px);
+  }
+  .btn.active{
+    background:white;
+    color:var(--accent);
+    border:2px solid white;
+    box-shadow:0 0 8px rgba(255,255,255,0.4);
+  }
+  .card{
+    background:white;
+    border-radius:14px;
+    box-shadow:0 6px 16px rgba(68,14,3,0.08);
+    padding:22px 24px;
+  }
+  .choice{display:flex;gap:14px;flex-wrap:wrap}
+  .opt{
+    flex:1;min-width:250px;padding:20px;
+    border-radius:12px;
+    background:var(--accent);
+    text-align:center;
+    color:white;
+    transition:0.3s;
+  }
+  .opt:hover{background:var(--accent-light);border-color:white;}
+  .opt h3{margin:8px 0;color:white;}
+  .opt p{color:#f8f8f8;font-size:14px}
+  form{display:grid;gap:12px}
+  label{font-size:14px;font-weight:500;color:var(--accent);}
+  input[type=text],input[type=email],select{
+    width:100%;padding:10px;border-radius:8px;
+    border:1px solid #d1d5db;background:#f9fafb;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--accent-light);box-shadow:0 0 4px rgba(68,14,3,0.3);}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .post{
+    background:white;padding:14px;border-radius:12px;
+    border:1px solid #e5e7eb;transition:0.25s;
+  }
+  .post:hover{border-color:var(--accent-light);box-shadow:0 3px 10px rgba(68,14,3,0.1);}
+  .post img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+  .post h4{margin:8px 0;color:var(--accent)}
+  .gallery{display:flex;gap:10px;flex-wrap:wrap}
+  .gallery img{width:calc(50% - 8px);height:160px;object-fit:cover;border-radius:10px;border:2px solid #e5e7eb}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+
+  /* 🎬 خلفية الفيديو */
+  #bg-video{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    z-index:-1;
+    object-fit:cover;
+  }
+</style>
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <div class="container">
+    <header>
+      <h1>Training Platform</h1>
+      <nav class="nav">
+        <button class="btn active" data-nav="home">Home</button>
+        <button class="btn" data-nav="register-trainee">Register</button>
+        <button class="btn" data-nav="posts">Workshops</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-home" class="card" data-view>
+        <h2 style="color:var(--accent)">Welcome</h2>
+        <p style="color:var(--muted)">Please choose your account type below.</p>
+        <div class="choice">
+          <div class="opt">
+            <h3>I am a Trainee</h3>
+            <p>Register, upload your CV, and explore workshops.</p>
+            <button class="btn active" data-nav="register-trainee">Continue</button>
+          </div>
+          <div class="opt">
+            <h3>Company / Provider</h3>
+            <p>Post training programs and manage participants.</p>
+            <button class="btn active" data-nav="register-company">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ✅ نموذج المتدرب يرسل للإيميل -->
+      <section id="view-register-trainee" class="card" data-view hidden>
+        <h2 style="color:var(--accent)">Trainee Registration</h2>
+        <form action="https://formspree.io/f/myzbrknn" method="POST" enctype="multipart/form-data">
+          <label>Full Name</label>
+          <input type="text" name="Full Name" placeholder="e.g. Mohammed Talib Alabri" required>
+
+          <div class="row">
+            <div>
+              <label>Phone Number</label>
+              <input type="text" name="Phone Number" placeholder="+968 9XXXXXXXX" required>
+            </div>
+            <div>
+              <label>Email</label>
+              <input type="email" name="Email" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <label>Specialty (optional)</label>
+          <select name="Specialty">
+            <option value="">-- Select specialty --</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Business">Business</option>
+            <option value="IT">Information Technology</option>
+          </select>
+
+          <label>Upload CV</label>
+          <input type="file" name="CV" accept=".pdf,.doc,.docx">
+
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button type="submit" class="btn active">Send</button>
+            <button type="button" class="btn" data-nav="posts">Go to Workshops</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="view-register-company" class="card" data-view hidden>
+        <h2 style="color:var(--accent)">Company Registration</h2>
+        <form action="https://formspree.io/f/myzbrknn" method="POST">
+          <label>Company Name</label>
+          <input type="text" name="Company Name" placeholder="Smart Training Co." required>
+          <label>Contact Person</label>
+          <input type="text" name="Contact Person" placeholder="Contact name">
+          <label>Email</label>
+          <input type="email" name="Company Email" placeholder="company@example.com">
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn active" type="submit">Send</button>
+            <button type="button" class="btn" data-nav="home">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="view-posts" class="card" data-view hidden>
+        <h2 style="color:var(--accent)">Available Workshops</h2>
+        <p style="color:var(--muted)">Choose one of the workshops below.</p>
+        <div class="posts" id="postsContainer"></div>
+        <div style="margin-top:14px">
+          <button class="btn" data-nav="home">Back to Home</button>
+        </div>
+      </section>
+
+      <section id="view-workshop" class="card" data-view hidden>
+        <h2 id="workshopTitle" style="color:var(--accent)">Workshop Details</h2>
+        <p id="workshopDesc" style="color:var(--muted)"></p>
+        <div class="gallery" id="workshopGallery"></div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn active" id="confirmWorkshop">Confirm</button>
+          <button class="btn" data-nav="posts">Back</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2025 Training Platform — All rights reserved</footer>
+  </div>
+
+  <script>
+    const workshops=[
+      {id:'w1',title:'Web Development for Beginners',desc:'Learn HTML, CSS, and JavaScript — 4 weeks.',images:[ph('Web 1'),ph('Web 2')]},
+      {id:'w2',title:'Project Management Basics',desc:'Introduction to planning and management tools.',images:[ph('PM 1'),ph('PM 2')]},
+      {id:'w3',title:'Networking & Security',desc:'Learn fundamentals of networks and cyber safety.',images:[ph('Net 1'),ph('Net 2')]}
+    ];
+    function ph(t){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="28" fill="#475569">${t}</text></svg>`);}
+    const views=document.querySelectorAll('[data-view]');
+    function showView(id){views.forEach(v=>v.hidden=(v.id!==id));
+      document.querySelectorAll('.nav .btn').forEach(btn=>{
+        btn.classList.toggle('active',btn.getAttribute('data-nav')===id.replace('view-',''));
+      });
+    }
+    document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=e=>{
+      const t=e.target.getAttribute('data-nav');
+      if(t==='home')showView('view-home');
+      if(t==='register-trainee')showView('view-register-trainee');
+      if(t==='register-company')showView('view-register-company');
+      if(t==='posts'){renderPosts();showView('view-posts');}
+    });
+    function renderPosts(){
+      const c=document.getElementById('postsContainer');c.innerHTML='';
+      workshops.forEach(w=>{
+        const d=document.createElement('div');d.className='post';
+        d.innerHTML=`<img src="${w.images[0]}"><h4>${w.title}</h4><p>${w.desc}</p>
+        <button class="btn active" data-id="${w.id}">Select</button>`;
+        c.appendChild(d);
+      });
+      c.querySelectorAll('.btn').forEach(b=>b.onclick=()=>openWorkshop(workshops.find(x=>x.id===b.dataset.id)));
+    }
+    function openWorkshop(w){
+      document.getElementById('workshopTitle').textContent=w.title;
+      document.getElementById('workshopDesc').textContent=w.desc;
+      const g=document.getElementById('workshopGallery');g.innerHTML='';
+      w.images.forEach(i=>{const im=document.createElement('img');im.src=i;g.appendChild(im);});
+      showView('view-workshop');
+    }
+    document.getElementById('confirmWorkshop').onclick=()=>{alert('Workshop confirmed successfully!');showView('view-home');};
+    showView('view-home');
+  </script>
+</body>
+</html>
